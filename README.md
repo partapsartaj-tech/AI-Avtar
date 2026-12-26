@@ -50,4 +50,4 @@ Open http://localhost:3000.
 7. YouTube OAuth, chat moderation and reconnect handling.
 8. Analytics, tests, security hardening and deployment documentation.
 
-See [docs/ROADMAP.md](docs/ROADMAP.md).
+See [docs/ROADMAP.md](docs/ROADMAP.md) and [Open-LLM-VTuber integration design](docs/OPEN_LLM_VTUBER_INTEGRATION.md).
