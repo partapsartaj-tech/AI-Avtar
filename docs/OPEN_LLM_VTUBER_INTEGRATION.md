@@ -67,3 +67,28 @@ These are design placeholders, not verified working endpoints. Do not add secret
 ## Current status
 
 The integration is designed but not connected. No Python runtime, model, avatar, microphone, OBS, or YouTube integration has been started by AI-Avtar yet.
+
+
+## Verified local configuration and hardware (2026-12-26)
+
+The user supplied the contents of `config_templates/conf.default.yaml` and the accompanying `config_templates/README.md`. The README states that the default template is copied to the project root as `conf.yaml` and advises not modifying the template itself.
+
+Observed defaults in that configuration:
+- Server host `localhost`, port `12393`.
+- Basic memory agent selects `ollama_llm`.
+- Ollama-compatible base URL `http://localhost:11434/v1`, model string `qwen2.5:latest`.
+- ASR default is `sherpa_onnx_asr` with SenseVoice; Faster-Whisper, Whisper.cpp and other options are also listed.
+- TTS default is `edge_tts` with `en-US-AvaMultilingualNeural`; Piper, pyttsx3 and other options are listed.
+- The shown `live_config` includes Bilibili room IDs and an optional SESSDATA cookie only. It does not show YouTube Live Chat support. YouTube must be integrated separately through its official API.
+
+The user's PC report:
+- CPU: Intel Core 5 210H.
+- RAM: 15.47 GB.
+- Graphics: Intel Graphics, Windows reports 2 GB adapter memory; no dedicated NVIDIA CUDA GPU was reported.
+- Free space on D: drive at report time: 155.03 GB.
+
+### Hardware-aware first test
+
+Start with a small quantized local model (Qwen 2.5 3B is an initial candidate, not yet benchmarked); reduce to a smaller model if memory pressure or response latency is excessive. Use CPU-friendly ASR settings and test speech recognition separately. Edge TTS is the easiest initial voice smoke test but requires internet; a local TTS engine needs a separate model/setup and licence review.
+
+Do not claim the full OBS + avatar + ASR + TTS + LLM stack is smooth until it is benchmarked simultaneously on this machine. The above configuration and hardware are recorded for planning only; the runtime has not yet been installed, configured, or tested.
